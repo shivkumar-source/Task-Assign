@@ -1,0 +1,1385 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Assign Blogging Template</title>
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-header::before {
+            content: '📋';
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .section-content {
+            padding: 30px;
+            background-color: #fafafa;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="date"],
+        input[type="url"],
+        select,
+        textarea {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        input[type="url"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+        
+        /* File Upload Styles */
+        .upload-section {
+            background-color: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .upload-section h3 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .upload-section h3::before {
+            content: '📎';
+            margin-right: 10px;
+            font-size: 22px;
+        }
+        
+        .upload-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #c8e6c9;
+        }
+        
+        .upload-tab {
+            padding: 10px 20px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .upload-tab.active {
+            color: #4caf50;
+            border-bottom-color: #4caf50;
+        }
+        
+        .upload-tab:hover {
+            color: #4caf50;
+        }
+        
+        .upload-content {
+            display: none;
+        }
+        
+        .upload-content.active {
+            display: block;
+        }
+        
+        .file-upload-area {
+            border: 2px dashed #4caf50;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload-area:hover {
+            background-color: #f1f8e9;
+            border-color: #2e7d32;
+        }
+        
+        .file-upload-area.dragover {
+            background-color: #c8e6c9;
+            border-color: #1b5e20;
+        }
+        
+        .file-upload-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .file-upload-text {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .file-upload-input {
+            display: none;
+        }
+        
+        .upload-btn {
+            padding: 10px 25px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .upload-btn:hover {
+            background-color: #45a049;
+        }
+        
+        .gdrive-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .gdrive-input-group input {
+            flex: 1;
+        }
+        
+        .gdrive-add-btn {
+            padding: 12px 25px;
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .gdrive-add-btn:hover {
+            background-color: #3367d6;
+        }
+        
+        .file-preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .file-preview {
+            position: relative;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: white;
+        }
+        
+        .file-preview img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        
+        .file-preview-icon {
+            font-size: 60px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .file-preview-name {
+            font-size: 12px;
+            color: #666;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-bottom: 5px;
+        }
+        
+        .file-preview-size {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .file-remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .file-remove-btn:hover {
+            background-color: #d32f2f;
+        }
+        
+        .gdrive-link-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .gdrive-link-item a {
+            color: #4285f4;
+            text-decoration: none;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-right: 10px;
+        }
+        
+        .gdrive-link-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .gdrive-remove-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .gdrive-remove-btn:hover {
+            background-color: #d32f2f;
+        }
+        
+        .email-section {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .email-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .email-section h3::before {
+            content: '📧';
+            margin-right: 10px;
+            font-size: 22px;
+        }
+        
+        .email-inputs {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+        }
+        
+        .email-chip-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 6px;
+            min-height: 50px;
+        }
+        
+        .email-chip {
+            display: inline-flex;
+            align-items: center;
+            background-color: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .email-chip span {
+            margin-right: 8px;
+        }
+        
+        .email-chip button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .email-chip button:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .add-email-btn {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            align-self: end;
+        }
+        
+        .add-email-btn:hover {
+            background-color: #218838;
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .btn {
+            padding: 14px 40px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-reset {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background-color: #7f8c8d;
+            transform: translateY(-2px);
+        }
+        
+        .info-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            animation: slideIn 0.3s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-content h2 {
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .modal-content p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .close-modal {
+            background-color: #667eea;
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .close-modal:hover {
+            background-color: #5568d3;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .email-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .gdrive-input-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .file-preview-container {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .btn-container,
+            .email-section,
+            .upload-section {
+                display: none;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Task Assignment - Blogging Template</h1>
+            <p>Streamline your blogging workflow with organized task management</p>
+        </div>
+        
+        <form id="blogTaskForm" action="#" method="post" enctype="multipart/form-data">
+            
+            <!-- Section 1: Filled by KAM -->
+            <div class="section">
+                <div class="section-header">
+                    Filled by KAM
+                    <span class="info-badge">Key Account Manager</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ticketNo">
+                                Ticket No
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="ticketNo" name="ticketNo" placeholder="e.g., TKT-2024-001" required="required" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="kam">
+                                KAM
+                                <span class="required">*</span>
+                            </label>
+                            <select id="kam" name="kam" required="required">
+                                <option value="">-- Select KAM --</option>
+                                <option value="KAM 1">KAM 1</option>
+                                <option value="KAM 2">KAM 2</option>
+                                <option value="KAM 3">KAM 3</option>
+                                <option value="KAM 4">KAM 4</option>
+                                <option value="KAM 5">KAM 5</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="brandName">
+                                Brand Name
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="brandName" name="brandName" placeholder="Enter brand name" required="required" />
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type">
+                                Type
+                                <span class="required">*</span>
+                            </label>
+                            <select id="type" name="type" required="required">
+                                <option value="">-- Select Type --</option>
+                                <option value="Blog Writing">Blog Writing</option>
+                                <option value="Blog Editing">Blog Editing</option>
+                                <option value="Blog Publishing">Blog Publishing</option>
+                                <option value="SEO Optimization">SEO Optimization</option>
+                                <option value="Content Review">Content Review</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="qty">
+                                Quantity
+                                <span class="required">*</span>
+                            </label>
+                            <input type="number" id="qty" name="qty" min="1" placeholder="0" required="required" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="priority">
+                                Priority
+                                <span class="required">*</span>
+                            </label>
+                            <select id="priority" name="priority" required="required">
+                                <option value="">-- Select Priority --</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-group-full">
+                            <label for="taskDetails">
+                                Task Details
+                                <span class="required">*</span>
+                            </label>
+                            <textarea id="taskDetails" name="taskDetails" placeholder="Describe the task in detail..." required="required"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-group-full">
+                            <label for="remarksKAM">Remarks</label>
+                            <textarea id="remarksKAM" name="remarksKAM" placeholder="Additional notes or comments..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2: Filled by AM -->
+            <div class="section">
+                <div class="section-header">
+                    Filled by AM
+                    <span class="info-badge">Account Manager</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="status">
+                                Status
+                                <span class="required">*</span>
+                            </label>
+                            <select id="status" name="status" required="required">
+                                <option value="">-- Select Status --</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="On Hold">On Hold</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="remarksAM">Remarks</label>
+                            <textarea id="remarksAM" name="remarksAM" placeholder="Status update and notes..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Automated -->
+            <div class="section">
+                <div class="section-header">
+                    Automated
+                    <span class="info-badge">System Generated</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assignedTo">Assigned to</label>
+                            <select id="assignedTo" name="assignedTo">
+                                <option value="">-- Select Assignee --</option>
+                                <option value="Content Writer 1">Content Writer 1</option>
+                                <option value="Content Writer 2">Content Writer 2</option>
+                                <option value="Content Writer 3">Content Writer 3</option>
+                                <option value="SEO Specialist 1">SEO Specialist 1</option>
+                                <option value="SEO Specialist 2">SEO Specialist 2</option>
+                                <option value="Editor 1">Editor 1</option>
+                                <option value="Editor 2">Editor 2</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ticketRaisedOn">Ticket Raised On</label>
+                            <input type="date" id="ticketRaisedOn" name="ticketRaisedOn" />
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ticketClosedOn">Ticket Closed On</label>
+                            <input type="date" id="ticketClosedOn" name="ticketClosedOn" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="timeTaken">Time Taken to Solve</label>
+                            <select id="timeTaken" name="timeTaken">
+                                <option value="">-- Auto Calculate --</option>
+                                <option value="< 24 hours">&lt; 24 hours</option>
+                                <option value="1-2 days">1-2 days</option>
+                                <option value="3-5 days">3-5 days</option>
+                                <option value="6-10 days">6-10 days</option>
+                                <option value="> 10 days">&gt; 10 days</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- File Upload Section -->
+            <div class="upload-section">
+                <h3>Attachments &amp; Files</h3>
+                <p style="color: #2e7d32; margin-bottom: 15px; font-size: 14px;">Upload images, documents, or share Google Drive links</p>
+                
+                <div class="upload-tabs">
+                    <button type="button" class="upload-tab active" onclick="switchTab('images')">📷 Images</button>
+                    <button type="button" class="upload-tab" onclick="switchTab('documents')">📄 Documents</button>
+                    <button type="button" class="upload-tab" onclick="switchTab('gdrive')">☁️ Google Drive</button>
+                </div>
+                
+                <!-- Images Upload -->
+                <div id="images-content" class="upload-content active">
+                    <div class="file-upload-area" id="imageDropArea" onclick="document.getElementById('imageInput').click()">
+                        <div class="file-upload-icon">🖼️</div>
+                        <div class="file-upload-text">
+                            <strong>Click to upload</strong> or drag and drop<br />
+                            PNG, JPG, GIF up to 10MB
+                        </div>
+                        <input type="file" id="imageInput" class="file-upload-input" accept="image/*" multiple="multiple" onchange="handleImageUpload(event)" />
+                    </div>
+                    <div id="imagePreviewContainer" class="file-preview-container"></div>
+                </div>
+                
+                <!-- Documents Upload -->
+                <div id="documents-content" class="upload-content">
+                    <div class="file-upload-area" id="docDropArea" onclick="document.getElementById('docInput').click()">
+                        <div class="file-upload-icon">📁</div>
+                        <div class="file-upload-text">
+                            <strong>Click to upload</strong> or drag and drop<br />
+                            PDF, DOC, DOCX, XLS, XLSX up to 25MB
+                        </div>
+                        <input type="file" id="docInput" class="file-upload-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt" multiple="multiple" onchange="handleDocUpload(event)" />
+                    </div>
+                    <div id="docPreviewContainer" class="file-preview-container"></div>
+                </div>
+                
+                <!-- Google Drive Links -->
+                <div id="gdrive-content" class="upload-content">
+                    <div style="background-color: white; padding: 20px; border-radius: 8px;">
+                        <p style="color: #666; margin-bottom: 15px; font-size: 14px;">
+                            Share Google Drive file or folder links (Make sure the link is set to "Anyone with the link can view")
+                        </p>
+                        <div class="gdrive-input-group">
+                            <input type="url" id="gdriveInput" placeholder="Paste Google Drive link here..." />
+                            <button type="button" class="gdrive-add-btn" onclick="addGDriveLink()">+ Add Link</button>
+                        </div>
+                        <div id="gdriveLinksContainer"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Email Section -->
+            <div class="email-section">
+                <h3>Email Notification Settings</h3>
+                <p style="color: #856404; margin-bottom: 15px; font-size: 14px;">Add email addresses to receive task assignment notifications</p>
+                
+                <div class="email-inputs">
+                    <div class="form-group">
+                        <label for="emailInput">Email Address</label>
+                        <input type="email" id="emailInput" placeholder="example@email.com" />
+                    </div>
+                    
+                    <button type="button" class="add-email-btn" onclick="addEmail()">+ Add Email</button>
+                </div>
+                
+                <div class="email-chip-container" id="emailChipContainer">
+                    <!-- Email chips will be added here -->
+                </div>
+            </div>
+            
+            <!-- Buttons -->
+            <div class="btn-container">
+                <button type="submit" class="btn btn-submit">✓ Submit &amp; Send Email</button>
+                <button type="reset" class="btn btn-reset">↻ Reset Form</button>
+            </div>
+            
+        </form>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h2>✅ Success!</h2>
+            <p id="modalMessage">Task has been submitted successfully and email notifications have been sent.</p>
+            <button class="close-modal" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    
+    <script type="text/javascript">
+        //<![CDATA[
+        
+        var emailList = [];
+        var uploadedImages = [];
+        var uploadedDocs = [];
+        var gdriveLinks = [];
+        
+        // Auto-set ticket raised date to today
+        document.getElementById('ticketRaisedOn').valueAsDate = new Date();
+        
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all content
+            var contents = document.getElementsByClassName('upload-content');
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            
+            // Remove active from all tabs
+            var tabs = document.getElementsByClassName('upload-tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            // Show selected content and activate tab
+            document.getElementById(tabName + '-content').classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Image Upload Handler
+        function handleImageUpload(event) {
+            var files = event.target.files;
+            var container = document.getElementById('imagePreviewContainer');
+            
+            for (var i = 0; i < files.length; i++) {
+                var file = files[i];
+                
+                // Validate file size (10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('Image ' + file.name + ' is too large. Maximum size is 10MB.');
+                    continue;
+                }
+                
+                // Validate file type
+                if (!file.type.match('image.*')) {
+                    alert(file.name + ' is not an image file.');
+                    continue;
+                }
+                
+                uploadedImages.push(file);
+                
+                // Create preview
+                var reader = new FileReader();
+                reader.onload = (function(theFile, index) {
+                    return function(e) {
+                        var preview = document.createElement('div');
+                        preview.className = 'file-preview';
+                        preview.innerHTML = 
+                            '<button type="button" class="file-remove-btn" onclick="removeImage(' + (uploadedImages.length - 1) + ')">×</button>' +
+                            '<img src="' + e.target.result + '" alt="' + theFile.name + '" />' +
+                            '<div class="file-preview-name">' + theFile.name + '</div>' +
+                            '<div class="file-preview-size">' + formatFileSize(theFile.size) + '</div>';
+                        container.appendChild(preview);
+                    };
+                })(file, uploadedImages.length - 1);
+                
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Document Upload Handler
+        function handleDocUpload(event) {
+            var files = event.target.files;
+            var container = document.getElementById('docPreviewContainer');
+            
+            for (var i = 0; i < files.length; i++) {
+                var file = files[i];
+                
+                // Validate file size (25MB)
+                if (file.size > 25 * 1024 * 1024) {
+                    alert('File ' + file.name + ' is too large. Maximum size is 25MB.');
+                    continue;
+                }
+                
+                uploadedDocs.push(file);
+                
+                // Get file icon
+                var icon = getFileIcon(file.name);
+                
+                // Create preview
+                var preview = document.createElement('div');
+                preview.className = 'file-preview';
+                preview.innerHTML = 
+                    '<button type="button" class="file-remove-btn" onclick="removeDoc(' + (uploadedDocs.length - 1) + ')">×</button>' +
+                    '<div class="file-preview-icon">' + icon + '</div>' +
+                    '<div class="file-preview-name">' + file.name + '</div>' +
+                    '<div class="file-preview-size">' + formatFileSize(file.size) + '</div>';
+                container.appendChild(preview);
+            }
+        }
+        
+        // Drag and Drop for Images
+        var imageDropArea = document.getElementById('imageDropArea');
+        
+        imageDropArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.add('dragover');
+        });
+        
+        imageDropArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.remove('dragover');
+        });
+        
+        imageDropArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.remove('dragover');
+            
+            var files = e.dataTransfer.files;
+            document.getElementById('imageInput').files = files;
+            handleImageUpload({target: {files: files}});
+        });
+        
+        // Drag and Drop for Documents
+        var docDropArea = document.getElementById('docDropArea');
+        
+        docDropArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.add('dragover');
+        });
+        
+        docDropArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.remove('dragover');
+        });
+        
+        docDropArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.remove('dragover');
+            
+            var files = e.dataTransfer.files;
+            document.getElementById('docInput').files = files;
+            handleDocUpload({target: {files: files}});
+        });
+        
+        // Remove Image
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            rebuildImagePreviews();
+        }
+        
+        // Remove Document
+        function removeDoc(index) {
+            uploadedDocs.splice(index, 1);
+            rebuildDocPreviews();
+        }
+        
+        // Rebuild Image Previews
+        function rebuildImagePreviews() {
+            var container = document.getElementById('imagePreviewContainer');
+            container.innerHTML = '';
+            
+            uploadedImages.forEach(function(file, index) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var preview = document.createElement('div');
+                    preview.className = 'file-preview';
+                    preview.innerHTML = 
+                        '<button type="button" class="file-remove-btn" onclick="removeImage(' + index + ')">×</button>' +
+                        '<img src="' + e.target.result + '" alt="' + file.name + '" />' +
+                        '<div class="file-preview-name">' + file.name + '</div>' +
+                        '<div class="file-preview-size">' + formatFileSize(file.size) + '</div>';
+                    container.appendChild(preview);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        // Rebuild Document Previews
+        function rebuildDocPreviews() {
+            var container = document.getElementById('docPreviewContainer');
+            container.innerHTML = '';
+            
+            uploadedDocs.forEach(function(file, index) {
+                var icon = getFileIcon(file.name);
+                var preview = document.createElement('div');
+                preview.className = 'file-preview';
+                preview.innerHTML = 
+                    '<button type="button" class="file-remove-btn" onclick="removeDoc(' + index + ')">×</button>' +
+                    '<div class="file-preview-icon">' + icon + '</div>' +
+                    '<div class="file-preview-name">' + file.name + '</div>' +
+                    '<div class="file-preview-size">' + formatFileSize(file.size) + '</div>';
+                container.appendChild(preview);
+            });
+        }
+        
+        // Add Google Drive Link
+        function addGDriveLink() {
+            var input = document.getElementById('gdriveInput');
+            var link = input.value.trim();
+            
+            if (link === '') {
+                alert('Please enter a Google Drive link');
+                return;
+            }
+            
+            // Basic validation for Google Drive links
+            if (!link.includes('drive.google.com') && !link.includes('docs.google.com')) {
+                alert('Please enter a valid Google Drive link');
+                return;
+            }
+            
+            if (gdriveLinks.indexOf(link) !== -1) {
+                alert('This link is already added');
+                return;
+            }
+            
+            gdriveLinks.push(link);
+            
+            var container = document.getElementById('gdriveLinksContainer');
+            var linkItem = document.createElement('div');
+            linkItem.className = 'gdrive-link-item';
+            linkItem.innerHTML = 
+                '<a href="' + link + '" target="_blank" rel="noopener noreferrer">' + link + '</a>' +
+                '<button type="button" class="gdrive-remove-btn" onclick="removeGDriveLink(\'' + link + '\')">Remove</button>';
+            container.appendChild(linkItem);
+            
+            input.value = '';
+        }
+        
+        // Remove Google Drive Link
+        function removeGDriveLink(link) {
+            var index = gdriveLinks.indexOf(link);
+            if (index > -1) {
+                gdriveLinks.splice(index, 1);
+            }
+            rebuildGDriveLinks();
+        }
+        
+        // Rebuild Google Drive Links
+        function rebuildGDriveLinks() {
+            var container = document.getElementById('gdriveLinksContainer');
+            container.innerHTML = '';
+            
+            gdriveLinks.forEach(function(link) {
+                var linkItem = document.createElement('div');
+                linkItem.className = 'gdrive-link-item';
+                linkItem.innerHTML = 
+                    '<a href="' + link + '" target="_blank" rel="noopener noreferrer">' + link + '</a>' +
+                    '<button type="button" class="gdrive-remove-btn" onclick="removeGDriveLink(\'' + link + '\')">Remove</button>';
+                container.appendChild(linkItem);
+            });
+        }
+        
+        // Enter key for Google Drive
+        document.getElementById('gdriveInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addGDriveLink();
+            }
+        });
+        
+        // Add email function
+        function addEmail() {
+            var emailInput = document.getElementById('emailInput');
+            var email = emailInput.value.trim();
+            
+            // Validate email
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (email === '') {
+                alert('Please enter an email address');
+                return;
+            }
+            
+            if (!emailPattern.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            if (emailList.indexOf(email) !== -1) {
+                alert('This email is already added');
+                return;
+            }
+            
+            emailList.push(email);
+            
+            var chipContainer = document.getElementById('emailChipContainer');
+            var chip = document.createElement('div');
+            chip.className = 'email-chip';
+            chip.innerHTML = '<span>' + email + '</span><button type="button" onclick="removeEmail(\'' + email + '\')">×</button>';
+            chipContainer.appendChild(chip);
+            
+            emailInput.value = '';
+        }
+        
+        // Remove email function
+        function removeEmail(email) {
+            var index = emailList.indexOf(email);
+            if (index > -1) {
+                emailList.splice(index, 1);
+            }
+            
+            var chipContainer = document.getElementById('emailChipContainer');
+            chipContainer.innerHTML = '';
+            
+            for (var i = 0; i < emailList.length; i++) {
+                var chip = document.createElement('div');
+                chip.className = 'email-chip';
+                chip.innerHTML = '<span>' + emailList[i] + '</span><button type="button" onclick="removeEmail(\'' + emailList[i] + '\')">×</button>';
+                chipContainer.appendChild(chip);
+            }
+        }
+        
+        // Allow adding email with Enter key
+        document.getElementById('emailInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addEmail();
+            }
+        });
+        
+        // Get file icon based on extension
+        function getFileIcon(filename) {
+            var ext = filename.split('.').pop().toLowerCase();
+            var icons = {
+                'pdf': '📄',
+                'doc': '📝',
+                'docx': '📝',
+                'xls': '📊',
+                'xlsx': '📊',
+                'txt': '📃'
+            };
+            return icons[ext] || '📎';
+        }
+        
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            var k = 1024;
+            var sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            var i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+        
+        // Form submission handler
+        document.getElementById('blogTaskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Calculate time taken
+            var raisedDate = new Date(document.getElementById('ticketRaisedOn').value);
+            var closedDate = new Date(document.getElementById('ticketClosedOn').value);
+            
+            if (closedDate && raisedDate) {
+                var timeDiff = Math.abs(closedDate - raisedDate);
+                var daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+                
+                var timeTaken = '';
+                if (daysDiff < 1) timeTaken = '< 24 hours';
+                else if (daysDiff <= 2) timeTaken = '1-2 days';
+                else if (daysDiff <= 5) timeTaken = '3-5 days';
+                else if (daysDiff <= 10) timeTaken = '6-10 days';
+                else timeTaken = '> 10 days';
+                
+                document.getElementById('timeTaken').value = timeTaken;
+            }
+            
+            // Get form data
+            var formData = {
+                ticketNo: document.getElementById('ticketNo').value,
+                kam: document.getElementById('kam').value,
+                brandName: document.getElementById('brandName').value,
+                type: document.getElementById('type').value,
+                qty: document.getElementById('qty').value,
+                priority: document.getElementById('priority').value,
+                taskDetails: document.getElementById('taskDetails').value,
+                remarksKAM: document.getElementById('remarksKAM').value,
+                status: document.getElementById('status').value,
+                remarksAM: document.getElementById('remarksAM').value,
+                assignedTo: document.getElementById('assignedTo').value,
+                ticketRaisedOn: document.getElementById('ticketRaisedOn').value,
+                ticketClosedOn: document.getElementById('ticketClosedOn').value,
+                timeTaken: document.getElementById('timeTaken').value,
+                emails: emailList,
+                images: uploadedImages.map(function(f) { return f.name; }),
+                documents: uploadedDocs.map(function(f) { return f.name; }),
+                gdriveLinks: gdriveLinks
+            };
+            
+            // Build success message
+            var modalMessage = document.getElementById('modalMessage');
+            var message = 'Task has been submitted successfully!';
+            
+            var attachments = [];
+            if (uploadedImages.length > 0) attachments.push(uploadedImages.length + ' image(s)');
+            if (uploadedDocs.length > 0) attachments.push(uploadedDocs.length + ' document(s)');
+            if (gdriveLinks.length > 0) attachments.push(gdriveLinks.length + ' Google Drive link(s)');
+            
+            if (attachments.length > 0) {
+                message += ' With ' + attachments.join(', ') + '.';
+            }
+            
+            if (emailList.length > 0) {
+                message += ' Email notifications will be sent to ' + emailList.length + ' recipient(s).';
+            }
+            
+            modalMessage.textContent = message;
+            
+            // Here you would normally send the data to your server
+            console.log('Form Data:', formData);
+            
+            // Show modal
+            document.getElementById('successModal').style.display = 'block';
+        });
+        
+        // Close modal function
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+            document.getElementById('blogTaskForm').reset();
+            emailList = [];
+            uploadedImages = [];
+            uploadedDocs = [];
+            gdriveLinks = [];
+            document.getElementById('emailChipContainer').innerHTML = '';
+            document.getElementById('imagePreviewContainer').innerHTML = '';
+            document.getElementById('docPreviewContainer').innerHTML = '';
+            document.getElementById('gdriveLinksContainer').innerHTML = '';
+            document.getElementById('ticketRaisedOn').valueAsDate = new Date();
+        }
+        
+        // Auto-calculate time taken when dates change
+        document.getElementById('ticketClosedOn').addEventListener('change', function() {
+            var raisedDate = new Date(document.getElementById('ticketRaisedOn').value);
+            var closedDate = new Date(this.value);
+            
+            if (closedDate && raisedDate) {
+                var timeDiff = Math.abs(closedDate - raisedDate);
+                var daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+                
+                var timeTaken = '';
+                if (daysDiff < 1) timeTaken = '< 24 hours';
+                else if (daysDiff <= 2) timeTaken = '1-2 days';
+                else if (daysDiff <= 5) timeTaken = '3-5 days';
+                else if (daysDiff <= 10) timeTaken = '6-10 days';
+                else timeTaken = '> 10 days';
+                
+                document.getElementById('timeTaken').value = timeTaken;
+            }
+        });
+        
+        //]]>
+    </script>
+</body>
+</html>
